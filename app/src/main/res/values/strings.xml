@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JCDocs</string>
+    <string name="title_home">Home</string>
+    <string name="title_files">Files</string>
+    <string name="title_tools">Tools</string>
+    <string name="title_me">Me</string>
+    <string name="new_document">Word Document</string>
+    <string name="new_spreadsheet">Spreadsheet</string>
+    <string name="new_presentation">Presentation</string>
+    <string name="new_pdf">PDF</string>
+</resources>

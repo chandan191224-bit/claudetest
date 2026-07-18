@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Top edit toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/white"
+            app:title="Document.docx"
+            app:titleTextColor="@color/word_blue">
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+            <Button
+                android:id="@+id/btnSave"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Save"
+                android:textColor="@color/word_blue" />
+        </androidx.appcompat.widget.Toolbar>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/editorTabs"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@android:color/white"
+            app:tabIndicatorColor="@color/word_blue"
+            app:tabIndicatorHeight="2dp"
+            app:tabSelectedTextColor="@color/word_blue"
+            app:tabTextColor="#757575">
+            <com.google.android.material.tabs.TabItem android:text="Home" />
+            <com.google.android.material.tabs.TabItem android:text="Insert" />
+            <com.google.android.material.tabs.TabItem android:text="Layout" />
+        </com.google.android.material.tabs.TabLayout>
+
+        <!-- Formatting Panels -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#F5F5F5"
+            android:padding="8dp">
+
+            <HorizontalScrollView
+                android:id="@+id/panelHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gap="8dp">
+                    <ImageButton android:id="@+id/btnBold" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_home" android:background="?attr/selectableItemBackgroundBorderless" />
+                    <ImageButton android:id="@+id/btnItalic" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_files" android:background="?attr/selectableItemBackgroundBorderless" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <HorizontalScrollView
+                android:id="@+id/panelInsert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+                <TextView android:text="Insert tools" android:padding="12dp" />
+            </HorizontalScrollView>
+        </FrameLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/formatToolbar">
+
+        <EditText
+            android:id="@+id/etDocumentBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:gravity="top|start"
+            android:hint="Start typing your document..."
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:minLines="20"
+            android:textSize="16sp" />
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
